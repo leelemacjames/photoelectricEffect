@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photoelectric Effect - Complete Resource</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container { max-width: 1300px; margin: 0 auto; }
+        h1 { text-align: center; color: #ffd700; margin-bottom: 5px; text-shadow: 0 0 10px rgba(255,215,0,0.3); font-size: 2.5em; }
+        h2 { color: #ffd700; margin: 30px 0 15px 0; font-size: 1.8em; border-bottom: 2px solid rgba(255,215,0,0.3); padding-bottom: 10px; }
+        h3 { color: #00d4ff; margin: 20px 0 10px 0; font-size: 1.3em; }
+        .subtitle { text-align: center; color: #aaa; margin-bottom: 30px; font-size: 1.1em; }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .canvas-area { 
+            background: rgba(0,0,0,0.3); 
+            padding: 20px; 
+            border-radius: 12px; 
+            border: 1px solid rgba(255,255,255,0.1); 
+        }
+        canvas { 
+            width: 100%; 
+            background: #000; 
+            border-radius: 8px; 
+            display: block; 
+            margin-bottom: 15px; 
+            box-shadow: inset 0 0 20px #000; 
+        }
+
+        .controls {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            height: fit-content;
+        }
+        .control-group { margin-bottom: 25px; }
+        label { 
+            display: block; 
+            color: #ffd700; 
+            font-weight: bold; 
+            margin-bottom: 10px; 
+            font-size: 0.9em; 
+            text-transform: uppercase; 
+        }
+        .val { 
+            float: right; 
+            color: #00d4ff; 
+            font-family: monospace; 
+            font-size: 1.1em; 
+        }
+        
+        input[type="range"] { 
+            width: 100%; 
+            cursor: pointer; 
+            accent-color: #ffd700; 
+        }
+        select { 
+            width: 100%; 
+            padding: 10px; 
+            border-radius: 5px; 
+            background: #1a1a2e; 
+            color: white; 
+            border: 1px solid #ffd700; 
+            cursor: pointer; 
+        }
+
+        .meter-box {
+            background: #000;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 2px solid #333;
+            text-align: center;
+        }
+        .meter-label { 
+            font-size: 0.75em; 
+            color: #aaa; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+        }
+        .meter-value { 
+            font-size: 2em; 
+            font-weight: bold; 
+            color: #00ff00; 
+            font-family: 'Courier New', Courier, monospace; 
+            text-shadow: 0 0 10px rgba(0,255,0,0.5); 
+        }
+        
+        .stat-box {
+            background: rgba(0,0,0,0.4);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #ffd700;
+        }
+        .stat-label { font-size: 0.8em; color: #aaa; }
+        .stat-value { font-size: 1.1em; font-weight: bold; color: #fff; }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to bottom, #ffd700, #f39c12);
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.1s;
+        }
+        button:hover { transform: translateY(-2px); }
+
+        .equation-box {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #ffd700;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .key-points {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #00d4ff;
+        }
+        .key-points ul { margin-left: 20px; }
+        .key-points li { margin: 10px 0; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        th {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .question {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 5px solid #00d4ff;
+        }
+        .question p {
+            font-size: 1.05em;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .question strong { color: #ffd700; }
+        
+        .options { margin-top: 18px; }
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 14px 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .option:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: rgba(255, 215, 0, 0.4);
+            transform: translateX(5px);
+        }
+        .option.correct {
+            background: rgba(0, 255, 0, 0.15);
+            border-color: #00ff00;
+        }
+        .option.incorrect {
+            background: rgba(255, 0, 0, 0.15);
+            border-color: #ff0000;
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            padding: 18px;
+            border-radius: 8px;
+            display: none;
+            line-height: 1.6;
+        }
+        .feedback.show { display: block; }
+        .feedback.correct {
+            background: rgba(0, 255, 0, 0.1);
+            border-left: 5px solid #00ff00;
+            color: #ccffcc;
+        }
+        .feedback.incorrect {
+            background: rgba(255, 0, 0, 0.1);
+            border-left: 5px solid #ff0000;
+            color: #ffcccc;
+        }
+
+        .graph-container { text-align: center; margin: 20px 0; }
+        .quiz-canvas {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            margin: 15px auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ The Photoelectric Effect</h1>
+        <p class="subtitle">Interactive Lab & Complete IB Physics Resource</p>
+
+        <div class="layout-grid">
+            <div class="canvas-area">
+                <h3 style="color: #ffd700; margin-bottom: 12px;">Virtual Apparatus</h3>
+                <canvas id="mainCanvas" width="800" height="400"></canvas>
+                <canvas id="graphCanvas" width="800" height="300"></canvas>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label>Frequency <span class="val" id="f-disp">7.40</span></label>
+                    <input type="range" id="freq" min="3" max="15" step="0.1" value="7.4">
+                    <div style="font-size: 0.7em; color: #888; margin-top:5px;">× 10¹⁴ Hz (Violet = High Energy, Red = Low)</div>
+                </div>
+
+                <div class="control-group">
+                    <label>Intensity <span class="val" id="i-disp">45%</span></label>
+                    <input type="range" id="int" min="0" max="100" step="1" value="45">
+                    <div style="font-size: 0.7em; color: #888; margin-top:5px;">(Controls Rate of Incident Photons)</div>
+                </div>
+
+                <div class="control-group">
+                    <label>Target Metal</label>
+                    <select id="metal">
+                        <option value="2.3">Sodium (φ = 2.3 eV)</option>
+                        <option value="1.9">Caesium (φ = 1.9 eV)</option>
+                        <option value="2.9">Calcium (φ = 2.9 eV)</option>
+                        <option value="4.5">Zinc (φ = 4.5 eV)</option>
+                        <option value="5.1">Platinum (φ = 5.1 eV)</option>
+                    </select>
+                </div>
+
+                <div class="meter-box">
+                    <div class="meter-label">Photoelectric Current</div>
+                    <div class="meter-value" id="ammeter">0.00 mA</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-label">Photon Energy</div>
+                    <div class="stat-value" id="photon-e">--</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-label">Max Kinetic Energy (KE<sub>max</sub>)</div>
+                    <div class="stat-value" id="ke-max">--</div>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-label">Emission Status</div>
+                    <div class="stat-value" id="status">--</div>
+                </div>
+
+                <button onclick="location.reload()">Reset Apparatus</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📖 Theory: Evidence for Quantum Nature of Light</h2>
+            <p>The photoelectric effect was explained by Einstein in 1905, earning him the Nobel Prize. It demonstrates that light behaves as discrete packets of energy (photons), not as a continuous wave.</p>
+            
+            <div class="key-points">
+                <h3>Why Classical Wave Theory Failed:</h3>
+                <ul>
+                    <li><strong>Instantaneous Emission:</strong> Electrons eject immediately when light hits. Wave theory predicted a time delay.</li>
+                    <li><strong>Threshold Frequency:</strong> Below f₀, NO emission occurs regardless of intensity. Wave theory predicted emission at any frequency.</li>
+                    <li><strong>Intensity Independence of KE:</strong> KE<sub>max</sub> depends only on frequency, not intensity. Wave theory predicted higher intensity → higher KE.</li>
+                    <li><strong>One Photon → One Electron:</strong> Each photon can eject at most one electron in a one-to-one interaction.</li>
+                </ul>
+            </div>
+
+            <h3>Einstein's Photoelectric Equation</h3>
+            <div class="equation-box">
+<strong>Energy Conservation:</strong>
+hf = φ + KE<sub>max</sub>
+
+<strong>Rearranged:</strong>
+KE<sub>max</sub> = hf - φ
+
+<strong>Threshold Frequency:</strong>
+f₀ = φ/h  (Below this, NO emission!)
+
+<strong>Constants:</strong>
+• h = 6.63 × 10⁻³⁴ J·s (Planck's constant)
+• h = 4.14 × 10⁻¹⁵ eV·s (in eV units)
+• e = 1.60 × 10⁻¹⁹ C
+• c = 3.00 × 10⁸ m/s
+            </div>
+
+            <h3>Effect of Intensity vs Frequency</h3>
+            <table>
+                <tr>
+                    <th>Variable Changed</th>
+                    <th>Effect on Emission Rate</th>
+                    <th>Effect on KE<sub>max</sub></th>
+                </tr>
+                <tr>
+                    <td><strong>Intensity ↑</strong><br>(more photons/second)</td>
+                    <td style="color: #00ff00;">INCREASES ✓<br>(more electrons ejected)</td>
+                    <td style="color: #ff6666;">NO CHANGE ✗<br>(each photon still E=hf)</td>
+                </tr>
+                <tr>
+                    <td><strong>Frequency ↑</strong><br>(higher energy per photon)</td>
+                    <td style="color: #ff6666;">DECREASES ✗<br>(if intensity constant)<br>(fewer photons for same power)</td>
+                    <td style="color: #00ff00;">INCREASES ✓<br>(KE = hf - φ)</td>
+                </tr>
+            </table>
+
+            <h3>Common Work Functions</h3>
+            <table>
+                <tr>
+                    <th>Metal</th>
+                    <th>Work Function φ (eV)</th>
+                    <th>Threshold f₀ (×10¹⁴ Hz)</th>
+                </tr>
+                <tr><td>Caesium</td><td>1.9</td><td>4.59</td></tr>
+                <tr><td>Sodium</td><td>2.3</td><td>5.56</td></tr>
+                <tr><td>Calcium</td><td>2.9</td><td>7.00</td></tr>
+                <tr><td>Zinc</td><td>4.5</td><td>10.87</td></tr>
+                <tr><td>Platinum</td><td>5.1</td><td>12.32</td></tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>📊 Understanding the KE<sub>max</sub> vs Frequency Graph</h2>
+            
+            <div class="key-points">
+                <h3>Key Features:</h3>
+                <ul>
+                    <li><strong>Linear relationship:</strong> KE<sub>max</sub> = hf - φ is a straight line (y = mx + c)</li>
+                    <li><strong>Gradient = h/e:</strong> Slope equals 4.14 × 10⁻¹⁵ eV·s (universal constant)</li>
+                    <li><strong>y-intercept = -φ:</strong> Negative work function</li>
+                    <li><strong>x-intercept = f₀:</strong> Threshold frequency where KE<sub>max</sub> = 0</li>
+                    <li><strong>All metals → same gradient:</strong> h is universal, so all PE graphs have identical slopes</li>
+                    <li><strong>Different metals → different intercepts:</strong> Larger φ means more negative y-intercept and larger f₀</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📝 Practice Questions</h2>
+            
+            <div class="question">
+                <p><strong>Question 1:</strong> Monochromatic light is incident on a metal surface. The intensity is increased while frequency remains constant. What happens to emission rate and KE<sub>max</sub>?</p>
+                <div class="options" id="q1-options">
+                    <div class="option" onclick="checkAnswer(1, 'A')">A. Rate: increase | KE<sub>max</sub>: increase</div>
+                    <div class="option" onclick="checkAnswer(1, 'B')">B. Rate: decrease | KE<sub>max</sub>: no change</div>
+                    <div class="option" onclick="checkAnswer(1, 'C')">C. Rate: decrease | KE<sub>max</sub>: increase</div>
+                    <div class="option" onclick="checkAnswer(1, 'D')">D. Rate: increase | KE<sub>max</sub>: no change</div>
+                </div>
+                <div class="feedback" id="q1-feedback"></div>
+            </div>
+            
+            <div class="question">
+                <p><strong>Question 2:</strong> Light of energy 8.0 × 10⁻²⁰ J is incident on a metal with work function 4.8 × 10⁻²⁰ J. What is the stopping potential?</p>
+                <div class="options" id="q2-options">
+                    <div class="option" onclick="checkAnswer(2, 'A')">A. 0.2 V</div>
+                    <div class="option" onclick="checkAnswer(2, 'B')">B. 0.5 V</div>
+                    <div class="option" onclick="checkAnswer(2, 'C')">C. 2.0 V</div>
+                    <div class="option" onclick="checkAnswer(2, 'D')">D. 8.0 V</div>
+                </div>
+                <div class="feedback" id="q2-feedback"></div>
+            </div>
+            
+            <div class="question">
+                <p><strong>Question 3:</strong> Light of frequency 9.2 × 10¹⁴ Hz is incident on a metal of work function 2.5 eV. What is the threshold frequency?</p>
+                <div class="options" id="q3-options">
+                    <div class="option" onclick="checkAnswer(3, 'A')">A. 3.7 × 10¹⁴ Hz</div>
+                    <div class="option" onclick="checkAnswer(3, 'B')">B. 5.1 × 10¹⁴ Hz</div>
+                    <div class="option" onclick="checkAnswer(3, 'C')">C. 6.0 × 10¹⁴ Hz</div>
+                    <div class="option" onclick="checkAnswer(3, 'D')">D. 9.2 × 10¹⁴ Hz</div>
+                </div>
+                <div class="feedback" id="q3-feedback"></div>
+            </div>
+            
+            <div class="question">
+                <p><strong>Question 4 (Graph Reading):</strong> The graph shows KE<sub>max</sub> vs frequency for a metal. Estimate the work function.</p>
+                <div class="graph-container">
+                    <canvas id="q4-graph" class="quiz-canvas" width="600" height="350"></canvas>
+                </div>
+                <div class="options" id="q4-options">
+                    <div class="option" onclick="checkAnswer(4, 'A')">A. 0.7 eV</div>
+                    <div class="option" onclick="checkAnswer(4, 'B')">B. 1.0 eV</div>
+                    <div class="option" onclick="checkAnswer(4, 'C')">C. 1.5 eV</div>
+                    <div class="option" onclick="checkAnswer(4, 'D')">D. 2.0 eV</div>
+                </div>
+                <div class="feedback" id="q4-feedback"></div>
+            </div>
+            
+            <div class="question">
+                <p><strong>Question 5 (Graph Reading):</strong> Two metals A and B are shown. Which statement is correct?</p>
+                <div class="graph-container">
+                    <canvas id="q5-graph" class="quiz-canvas" width="600" height="350"></canvas>
+                </div>
+                <div class="options" id="q5-options">
+                    <div class="option" onclick="checkAnswer(5, 'A')">A. Metal A has larger work function than B</div>
+                    <div class="option" onclick="checkAnswer(5, 'B')">B. Metal B has larger work function than A</div>
+                    <div class="option" onclick="checkAnswer(5, 'C')">C. Both metals have same threshold frequency</div>
+                    <div class="option" onclick="checkAnswer(5, 'D')">D. The gradients are different</div>
+                </div>
+                <div class="feedback" id="q5-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cv = document.getElementById('mainCanvas');
+        const ctx = cv.getContext('2d');
+        const gcv = document.getElementById('graphCanvas');
+        const gctx = gcv.getContext('2d');
+
+        const h = 6.63e-34, e = 1.6e-19, c = 3e8;
+
+        let state = {
+            f: 7.4e14,
+            intensity: 45,
+            phi: 2.3,
+            electrons: [],
+            time: 0,
+            currentDisplay: 0
+        };
+
+        class Electron {
+            constructor(x, y, vx, vy) {
+                this.x = x; this.y = y;
+                this.vx = vx; this.vy = vy;
+                this.life = 200; 
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.life--;
+            }
+            draw() {
+                const alpha = Math.min(1, this.life / 60);
+                ctx.fillStyle = `rgba(100, 212, 255, ${alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function updateStats() {
+            const e_ph = (h * state.f) / e;
+            const ke = e_ph - state.phi;
+            const canEmit = ke > 0;
+            
+            document.getElementById('photon-e').textContent = e_ph.toFixed(2) + " eV";
+            document.getElementById('ke-max').textContent = canEmit ? ke.toFixed(2) + " eV" : "0.00 eV (no emission)";
+            document.getElementById('status').innerHTML = canEmit ? 
+                "<span style='color:#00ff00'>✓ EMITTING</span>" : 
+                "<span style='color:#ff4444'>✗ NO EMISSION (E<sub>photon</sub> < φ)</span>";
+            
+            document.getElementById('f-disp').textContent = (state.f/1e14).toFixed(2);
+            document.getElementById('i-disp').textContent = state.intensity + "%";
+
+            const targetCurrent = canEmit ? (state.intensity * 0.25) : 0;
+            state.currentDisplay += (targetCurrent - state.currentDisplay) * 0.1;
+            document.getElementById('ammeter').textContent = state.currentDisplay.toFixed(2) + " mA";
+        }
+
+        function drawSim() {
+            ctx.clearRect(0, 0, cv.width, cv.height);
+            const groundY = cv.height - 60;
+
+            ctx.fillStyle = '#444';
+            ctx.fillRect(0, groundY, cv.width, 60);
+
+            const e_ph = (h * state.f) / e;
+            const canEmit = e_ph > state.phi;
+
+            if (state.intensity > 0) {
+                const streams = Math.max(1, Math.floor(state.intensity / 6));
+                for(let i=0; i < streams; i++) {
+                    let ox = (i * (cv.width/streams) + state.time * 2) % cv.width;
+                    let oy = (state.time * 6 + i*30) % groundY;
+                    
+                    const hue = ((state.f/1e14 - 3) / 12) * 280; 
+                    ctx.strokeStyle = `hsla(${hue}, 100%, 50%, 0.7)`;
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    for(let x=0; x<25; x++) {
+                        ctx.lineTo(ox - x, oy - x + Math.sin(x*0.5 + state.time*0.5)*7);
+                    }
+                    ctx.stroke();
+
+                    if (oy > groundY - 20 && oy < groundY && canEmit) {
+                        const emissionChance = 0.2 + (state.intensity / 150);
+                        if (Math.random() < emissionChance) {
+                            const speed = Math.sqrt(e_ph - state.phi) * 4 + 2;
+                            const angle = -Math.PI/4 + (Math.random()-0.5)*0.3;
+                            state.electrons.push(new Electron(ox, groundY, Math.cos(angle)*speed, Math.sin(angle)*speed));
+                        }
+                    }
+                }
+            }
+
+            state.electrons = state.electrons.filter(el => el.life > 0);
+            state.electrons.forEach(el => { el.update(); el.draw(); });
+
+            ctx.fillStyle = '#ffd700';
+            ctx.font = 'bold 14px sans-serif';
+            ctx.fillText('Incident Photons', 10, 25);
+            ctx.fillText(`λ = ${(c/state.f*1e9).toFixed(0)} nm`, 10, 45);
+            if(canEmit) {
+                ctx.fillStyle = '#00ff00';
+                ctx.fillText('✓ Photoelectrons ejected', 10, cv.height - 10);
+            } else {
+                ctx.fillStyle = '#ff6666';
+                ctx.fillText('✗ No emission (f < f₀)', 10, cv.height - 10);
+            }
+        }
+
+        function drawGraph() {
+            gctx.clearRect(0, 0, gcv.width, gcv.height);
+            const m = 60, pw = gcv.width - 2*m, ph = gcv.height - 2*m;
+
+            gctx.strokeStyle = "#fff";
+            gctx.lineWidth = 2;
+            gctx.beginPath();
+            gctx.moveTo(m, m); 
+            gctx.lineTo(m, m+ph); 
+            gctx.lineTo(m+pw, m+ph);
+            gctx.stroke();
+
+            gctx.fillStyle = '#fff';
+            gctx.font = 'bold 12px sans-serif';
+            gctx.fillText('Frequency (×10¹⁴ Hz)', m + pw/2 - 60, gcv.height - 10);
+            gctx.save();
+            gctx.translate(15, m + ph/2);
+            gctx.rotate(-Math.PI/2);
+            gctx.fillText('KEmax (eV)', -40, 0);
+            gctx.restore();
+
+            gctx.strokeStyle = "#ffd700";
+            gctx.lineWidth = 3;
+            gctx.beginPath();
+            let started = false;
+            for(let f_val=3; f_val<=15; f_val+=0.1) {
+                let ke = (h * f_val * 1e14 / e) - state.phi;
+                if(ke >= 0) {
+                    let x = m + ((f_val - 3) / 12) * pw;
+                    let y = (m + ph) - (ke / 5) * ph;
+                    if (!started) { gctx.moveTo(x, y); started = true; }
+                    else gctx.lineTo(x, y);
+                }
+            }
+            gctx.stroke();
+
+            let cur_ke = (h * state.f / e) - state.phi;
+            if (cur_ke > 0) {
+                let cx = m + ((state.f/1e14 - 3) / 12) * pw;
+                let cy = (m + ph) - (cur_ke / 5) * ph;
+                gctx.fillStyle = "#00ff00";
+                gctx.beginPath(); 
+                gctx.arc(cx, cy, 6, 0, Math.PI*2); 
+                gctx.fill();
+            }
+
+            const f0 = (state.phi * e) / h / 1e14;
+            if(f0 >= 3 && f0 <= 15) {
+                const f0x = m + ((f0 - 3) / 12) * pw;
+                gctx.strokeStyle = '#ff6666';
+                gctx.setLineDash([5, 5]);
+                gctx.beginPath();
+                gctx.moveTo(f0x, m);
+                gctx.lineTo(f0x, m + ph);
+                gctx.stroke();
+                gctx.setLineDash([]);
+                gctx.fillStyle = '#ff6666';
+                gctx.fillText('f₀=' + f0.toFixed(1), f0x - 20, m - 5);
+            }
+
+            gctx.fillStyle = '#ffd700';
+            gctx.font = 'bold 11px sans-serif';
+            gctx.fillText('Gradient = h/e = 4.14×10⁻¹⁵ eV·s', m + 10, m + 20);
+            gctx.fillText('y-int = -φ = -' + state.phi.toFixed(1) + ' eV', m + 10, m + 35);
+        }
+
+        function loop() {
+            state.time++;
+            drawSim();
+            drawGraph();
+            updateStats();
+            requestAnimationFrame(loop);
+        }
+
+        document.getElementById('freq').oninput = (e) => state.f = e.target.value * 1e14;
+        document.getElementById('int').oninput = (e) => state.intensity = parseInt(e.target.value);
+        document.getElementById('metal').onchange = (e) => state.phi = parseFloat(e.target.value);
+
+        // Quiz graphs
+        function drawQ4() {
+            const cv = document.getElementById('q4-graph');
+            const ctx = cv.getContext('2d');
+            const w = cv.width, h = cv.height, m = 60, pw = w - 2*m, ph = h - 2*m;
+            
+            ctx.fillStyle = 'rgba(0,0,0,0.2)';
+            ctx.fillRect(0, 0, w, h);
+            
+            // Axes
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(m, m); ctx.lineTo(m, m+ph); ctx.lineTo(m+pw, m+ph);
+            ctx.stroke();
+            
+            // Axis labels
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 13px sans-serif';
+            ctx.fillText('f (×10¹⁴ Hz)', m + pw - 90, h - 8);
+            ctx.save();
+            ctx.translate(15, m + ph/2);
+            ctx.rotate(-Math.PI/2);
+            ctx.fillText('KEmax (eV)', -45, 0);
+            ctx.restore();
+            
+            // Draw line (φ = 1.0 eV, f0 = 2.42)
+            const f0 = 2.42;
+            ctx.strokeStyle = '#ffd700';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            for(let f=f0; f<=7; f+=0.1) {
+                const ke = 4.14e-15 * 1e14 * (f - f0);
+                const x = m + (f/7)*pw;
+                const y = m + ph - (ke/2)*ph;
+                if(f===f0) ctx.moveTo(x,y);
+                else ctx.lineTo(x,y);
+            }
+            ctx.stroke();
+            
+            // Data points
+            ctx.fillStyle = '#00d4ff';
+            for(let f=3; f<=7; f+=1) {
+                if(f >= f0) {
+                    const ke = 4.14e-15 * 1e14 * (f - f0);
+                    const x = m + (f/7)*pw;
+                    const y = m + ph - (ke/2)*ph;
+                    ctx.beginPath();
+                    ctx.arc(x, y, 4, 0, Math.PI*2);
+                    ctx.fill();
+                }
+            }
+            
+            // X-axis tick marks and labels
+            ctx.fillStyle = '#aaa';
+            ctx.font = '11px sans-serif';
+            ctx.textAlign = 'center';
+            for(let i=0; i<=7; i++) {
+                const x = m + (i/7)*pw;
+                ctx.fillText(i.toString(), x, m + ph + 16);
+                // Tick mark
+                ctx.strokeStyle = '#666';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(x, m + ph);
+                ctx.lineTo(x, m + ph + 5);
+                ctx.stroke();
+            }
+            
+            // Y-axis tick marks and labels
+            ctx.textAlign = 'right';
+            for(let i=0; i<=2.0; i+=0.5) {
+                const y = m + ph - (i/2)*ph;
+                ctx.fillText(i.toFixed(1), m - 10, y + 4);
+                // Tick mark
+                ctx.strokeStyle = '#666';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(m - 5, y);
+                ctx.lineTo(m, y);
+                ctx.stroke();
+            }
+            ctx.textAlign = 'left';
+        }
+
+        function drawQ5() {
+            const cv = document.getElementById('q5-graph');
+            const ctx = cv.getContext('2d');
+            const w = cv.width, h = cv.height, m = 60, pw = w - 2*m, ph = h - 2*m;
+            
+            ctx.fillStyle = 'rgba(0,0,0,0.2)';
+            ctx.fillRect(0, 0, w, h);
+            
+            // Axes
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(m, m); ctx.lineTo(m, m+ph); ctx.lineTo(m+pw, m+ph);
+            ctx.stroke();
+            
+            // Axis labels
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 13px sans-serif';
+            ctx.fillText('f (×10¹⁴ Hz)', m + pw - 90, h - 8);
+            ctx.save();
+            ctx.translate(15, m + ph/2);
+            ctx.rotate(-Math.PI/2);
+            ctx.fillText('KEmax (eV)', -45, 0);
+            ctx.restore();
+            
+            // Metal A (f0=4, φ=1.66 eV)
+            ctx.strokeStyle = '#ff6b6b';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            for(let f=4; f<=8; f+=0.1) {
+                const ke = 4.14e-15 * 1e14 * (f - 4);
+                const x = m + (f/8)*pw;
+                const y = m + ph - (ke/2)*ph;
+                if(f===4) ctx.moveTo(x,y);
+                else ctx.lineTo(x,y);
+            }
+            ctx.stroke();
+            ctx.fillStyle = '#ff6b6b';
+            ctx.font = 'bold 14px sans-serif';
+            ctx.fillText('Metal A', m + pw - 70, m + 25);
+            
+            // Metal B (f0=2, φ=0.83 eV)
+            ctx.strokeStyle = '#00d4ff';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            for(let f=2; f<=8; f+=0.1) {
+                const ke = 4.14e-15 * 1e14 * (f - 2);
+                const x = m + (f/8)*pw;
+                const y = m + ph - (ke/2)*ph;
+                if(f===2) ctx.moveTo(x,y);
+                else ctx.lineTo(x,y);
+            }
+            ctx.stroke();
+            ctx.fillStyle = '#00d4ff';
+            ctx.font = 'bold 14px sans-serif';
+            ctx.fillText('Metal B', m + 100, m + ph - 80);
+            
+            // X-axis tick marks and labels
+            ctx.fillStyle = '#aaa';
+            ctx.font = '11px sans-serif';
+            ctx.textAlign = 'center';
+            for(let i=0; i<=8; i+=2) {
+                const x = m + (i/8)*pw;
+                ctx.fillText(i.toString(), x, m + ph + 16);
+                // Tick mark
+                ctx.strokeStyle = '#666';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(x, m + ph);
+                ctx.lineTo(x, m + ph + 5);
+                ctx.stroke();
+            }
+            
+            // Y-axis tick marks and labels
+            ctx.textAlign = 'right';
+            for(let i=0; i<=2.0; i+=0.5) {
+                const y = m + ph - (i/2)*ph;
+                ctx.fillText(i.toFixed(1), m - 10, y + 4);
+                // Tick mark
+                ctx.strokeStyle = '#666';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(m - 5, y);
+                ctx.lineTo(m, y);
+                ctx.stroke();
+            }
+            ctx.textAlign = 'left';
+        }
+
+        const answers = {
+            1: 'D',
+            2: 'A',
+            3: 'C',
+            4: 'B',
+            5: 'A'
+        };
+
+        const explanations = {
+            1: "More intensity = more photons/second = more electrons (rate↑). But KE<sub>max</sub> = hf - φ depends only on frequency, not intensity!",
+            2: "KE<sub>max</sub> = 8.0×10⁻²⁰ - 4.8×10⁻²⁰ = 3.2×10⁻²⁰ J. V<sub>stop</sub> = KE/e = (3.2×10⁻²⁰)/(1.6×10⁻¹⁹) = 0.2 V",
+            3: "f₀ = φ/h = (2.5 × 1.6×10⁻¹⁹)/(6.63×10⁻³⁴) = 6.04×10¹⁴ ≈ 6.0×10¹⁴ Hz. The given frequency (9.2) is irrelevant.",
+            4: "Line crosses x-axis at f₀ ≈ 2.42×10¹⁴ Hz. φ = hf₀ = (6.63×10⁻³⁴)(2.42×10¹⁴)/(1.6×10⁻¹⁹) ≈ 1.0 eV",
+            5: "Both lines have same gradient (h/e is universal). Metal A crosses x-axis at higher f (~4×10¹⁴) than B (~2×10¹⁴). Higher f₀ means larger φ, so φ<sub>A</sub> > φ<sub>B</sub>."
+        };
+
+        function checkAnswer(q, sel) {
+            const opts = document.querySelectorAll(`#q${q}-options .option`);
+            opts.forEach(o => o.classList.remove('correct', 'incorrect'));
+            
+            event.target.classList.add(answers[q] === sel ? 'correct' : 'incorrect');
+            
+            const fb = document.getElementById(`q${q}-feedback`);
+            const isC = answers[q] === sel;
+            fb.className = 'feedback show ' + (isC ? 'correct' : 'incorrect');
+            fb.innerHTML = '<strong>' + (isC ? '✓ Correct!' : '✗ Incorrect.') + '</strong><br><br>' + explanations[q];
+            
+            if(!isC) {
+                opts.forEach(o => {
+                    if(o.textContent.trim().startsWith(answers[q])) o.classList.add('correct');
+                });
+            }
+        }
+
+        loop();
+        setTimeout(() => { drawQ4(); drawQ5(); }, 100);
+    </script>
+</body>
+</html>
